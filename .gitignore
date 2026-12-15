@@ -1,0 +1,53 @@
+# ROS build files
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+
+# Generated experimental data
+results/trial_runs/
+results/performance/
+results/backups/
+results/navigation_trials.csv
+results/safety_*.jsonl
+
+# Temporary files
+uploads/
+workspace_files.txt
+workspace_tree.txt
+frames_*.gv
+frames_*.pdf
+
+# Old transfer archives
+wheelchair_source_audit.zip
+wheelchair_transfer.zipbuild/
+install/
+log/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+
+workspace_files.txt
+workspace_tree.txt
+wheelchair_source_audit.zip
+wheelchair_transfer.zip
+uploads/
+frames_*.gv
+frames_*.pdf
+
+# Keep processed results under results/analysis available for handover.
+results/trial_runs/
+results/performance/
+results/backups/

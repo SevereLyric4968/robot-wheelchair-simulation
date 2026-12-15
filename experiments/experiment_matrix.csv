@@ -1,0 +1,43 @@
+trial_id,formal_id,experiment,configuration_id,scenario_id,repetition,planner,controller,velocity_strategy,config_file,map_id,start_x_m,start_y_m,start_yaw_deg,goal_x_m,goal_y_m,goal_yaw_deg,status,success,notes
+DMP_S1_R01,DMP_S1_R01,primary,DMP,S1_open_room,1,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+DMP_S1_R02,DMP_S1_R02,primary,DMP,S1_open_room,2,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+DMP_S1_R03,DMP_S1_R03,primary,DMP,S1_open_room,3,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+DMP_S2_R01,DMP_S2_R01,primary,DMP,S2_doorway,1,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+DMP_S2_R02,DMP_S2_R02,primary,DMP,S2_doorway,2,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+DMP_S2_R03,DMP_S2_R03,primary,DMP,S2_doorway,3,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+DMP_S3_R01,DMP_S3_R01,primary,DMP,S3_multiroom,1,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,
+DMP_S3_R02,DMP_S3_R02,primary,DMP,S3_multiroom,2,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,
+DMP_S3_R03,DMP_S3_R03,primary,DMP,S3_multiroom,3,dijkstra,mppi,fixed,configs/navfn_dijkstra.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+AMP_S1_R01,AMP_S1_R01,primary,AMP,S1_open_room,1,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+AMP_S1_R02,AMP_S1_R02,primary,AMP,S1_open_room,2,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+AMP_S1_R03,AMP_S1_R03,primary,AMP,S1_open_room,3,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+AMP_S2_R01,AMP_S2_R01,primary,AMP,S2_doorway,1,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+AMP_S2_R02,AMP_S2_R02,primary,AMP,S2_doorway,2,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+AMP_S2_R03,AMP_S2_R03,primary,AMP,S2_doorway,3,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+AMP_S3_R01,AMP_S3_R01,primary,AMP,S3_multiroom,1,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,
+AMP_S3_R02,AMP_S3_R02,primary,AMP,S3_multiroom,2,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+AMP_S3_R03,AMP_S3_R03,primary,AMP,S3_multiroom,3,astar,mppi,fixed,configs/navfn_astar.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,
+ADW_S1_R01,ADW_S1_R01,primary,ADW,S1_open_room,1,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+ADW_S1_R02,ADW_S1_R02,primary,ADW,S1_open_room,2,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+ADW_S1_R03,ADW_S1_R03,primary,ADW,S1_open_room,3,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+ADW_S2_R01,ADW_S2_R01,primary,ADW,S2_doorway,1,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+ADW_S2_R02,ADW_S2_R02,primary,ADW,S2_doorway,2,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+ADW_S2_R03,ADW_S2_R03,primary,ADW,S2_doorway,3,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+ADW_S3_R01,ADW_S3_R01,primary,ADW,S3_multiroom,1,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+ADW_S3_R02,ADW_S3_R02,primary,ADW,S3_multiroom,2,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,ABORTED,0,
+ADW_S3_R03,ADW_S3_R03,primary,ADW,S3_multiroom,3,astar,dwb,fixed,configs/dwb.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+AMA_S1_R01,AMA_S1_R01,primary,AMA,S1_open_room,1,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+AMA_S1_R02,AMA_S1_R02,primary,AMA,S1_open_room,2,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+AMA_S1_R03,AMA_S1_R03,primary,AMA,S1_open_room,3,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,0.15,0.0,-10.0,2.65,-0.45,-10.0,SUCCEEDED,1,
+AMA_S2_R01,AMA_S2_R01,primary,AMA,S2_doorway,1,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+AMA_S2_R02,AMA_S2_R02,primary,AMA,S2_doorway,2,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+AMA_S2_R03,AMA_S2_R03,primary,AMA,S2_doorway,3,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+AMA_S3_R01,AMA_S3_R01,primary,AMA,S3_multiroom,1,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,
+AMA_S3_R02,AMA_S3_R02,primary,AMA,S3_multiroom,2,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+AMA_S3_R03,AMA_S3_R03,primary,AMA,S3_multiroom,3,astar,mppi,adaptive,configs/navfn_astar_adaptive.yaml,domestic_benchmark_v1,4.2,-1.5,90.0,-1.68,2.2,133.0,SUCCEEDED,1,
+ADW_T1_S2_R01,ADW_T1_S2_R01,dwb_horizon,ADW_T1,S2_doorway,1,astar,dwb,fixed,configs/dwb_sim_time_1_0.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+ADW_T1_S2_R02,ADW_T1_S2_R02,dwb_horizon,ADW_T1,S2_doorway,2,astar,dwb,fixed,configs/dwb_sim_time_1_0.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+ADW_T1_S2_R03,ADW_T1_S2_R03,dwb_horizon,ADW_T1,S2_doorway,3,astar,dwb,fixed,configs/dwb_sim_time_1_0.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+ADW_T2_S2_R01,ADW_T2_S2_R01,dwb_horizon,ADW_T2,S2_doorway,1,astar,dwb,fixed,configs/dwb_sim_time_2_0.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,Missing CSV navigation time; recovered from activeNavigationWindow
+ADW_T2_S2_R02_RETRY01,ADW_T2_S2_R02,dwb_horizon,ADW_T2,S2_doorway,2,astar,dwb,fixed,configs/dwb_sim_time_2_0.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,
+ADW_T2_S2_R03,ADW_T2_S2_R03,dwb_horizon,ADW_T2,S2_doorway,3,astar,dwb,fixed,configs/dwb_sim_time_2_0.yaml,domestic_benchmark_v1,0.62,-1.57,163.0,-2.5,-0.6,163.0,SUCCEEDED,1,

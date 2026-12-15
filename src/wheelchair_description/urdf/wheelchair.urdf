@@ -1,0 +1,634 @@
+<robot name="wheelchair">
+	<!--
+
+ chassis dimensions are measured; masses are provisional 
+-->
+	<link name="base_link">
+		<inertial>
+			<origin xyz="0 0 0.225" rpy="0 0 0" />
+			<mass value="40.0" />
+			<inertia ixx="0.7947" ixy="0" ixz="0" iyy="0.9363" iyz="0" izz="1.2083" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0.225" rpy="0 0 0" />
+			<geometry>
+				<box size="0.45 0.40 0.28" />
+			</geometry>
+			<material name="chassis_grey">
+				<color rgba="0.4 0.4 0.4 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0.225" rpy="0 0 0" />
+			<geometry>
+				<box size="0.45 0.40 0.28" />
+			</geometry>
+		</collision>
+	</link>
+	<!--
+
+ Upper visual structure in a separate fixed link for renderer isolation test 
+-->
+	<link name="upper_structure">
+		<inertial>
+			<origin xyz="0.03174157 0.00000000 0.54050562" rpy="0 0 0" />
+			<mass value="17.8000" />
+			<inertia ixx="1.38475311" ixy="0.00000000" ixz="0.81709642" iyy="2.12533563"
+				iyz="0.00000000" izz="1.68856439" />
+		</inertial>
+		<visual name="seat_cushion_visual">
+			<origin xyz="0.005 0 0.485" rpy="0 0 0" />
+			<geometry>
+				<box size="0.47 0.48 0.08" />
+			</geometry>
+			<material name="seat_black">
+				<color rgba="0.12 0.13 0.15 1" />
+			</material>
+		</visual>
+		<collision name="seat_cushion_collision">
+			<origin xyz="0.005 0 0.485" rpy="0 0 0" />
+			<geometry>
+				<box size="0.47 0.48 0.08" />
+			</geometry>
+		</collision>
+		<visual name="seat_support_visual">
+			<origin xyz="-0.03 0 0.405" rpy="0 0 0" />
+			<geometry>
+				<box size="0.22 0.25 0.08" />
+			</geometry>
+			<material name="seat_frame">
+				<color rgba="0.25 0.27 0.30 1" />
+			</material>
+		</visual>
+		<collision name="seat_support_collision">
+			<origin xyz="-0.03 0 0.405" rpy="0 0 0" />
+			<geometry>
+				<box size="0.22 0.25 0.08" />
+			</geometry>
+		</collision>
+		<visual name="backrest_visual">
+			<origin xyz="-0.270 0 0.810" rpy="0 -0.10 0" />
+			<geometry>
+				<box size="0.065 0.45 0.58" />
+			</geometry>
+			<material name="backrest_black">
+				<color rgba="0.10 0.11 0.13 1" />
+			</material>
+		</visual>
+		<collision name="backrest_collision">
+			<origin xyz="-0.270 0 0.810" rpy="0 -0.10 0" />
+			<geometry>
+				<box size="0.065 0.45 0.58" />
+			</geometry>
+		</collision>
+		<visual name="left_armrest_visual">
+			<origin xyz="0.01 0.268 0.735" rpy="0 0 0" />
+			<geometry>
+				<box size="0.39 0.065 0.055" />
+			</geometry>
+			<material name="armrest_black">
+				<color rgba="0.09 0.10 0.12 1" />
+			</material>
+		</visual>
+		<collision name="left_armrest_collision">
+			<origin xyz="0.01 0.268 0.735" rpy="0 0 0" />
+			<geometry>
+				<box size="0.39 0.065 0.055" />
+			</geometry>
+		</collision>
+		<visual name="right_armrest_visual">
+			<origin xyz="0.01 -0.268 0.735" rpy="0 0 0" />
+			<geometry>
+				<box size="0.39 0.065 0.055" />
+			</geometry>
+			<material name="armrest_black" />
+		</visual>
+		<collision name="right_armrest_collision">
+			<origin xyz="0.01 -0.268 0.735" rpy="0 0 0" />
+			<geometry>
+				<box size="0.39 0.065 0.055" />
+			</geometry>
+		</collision>
+		<visual name="left_armrest_post_visual">
+			<origin xyz="0.005 0.265 0.625" rpy="0 0 0" />
+			<geometry>
+				<box size="0.035 0.035 0.20" />
+			</geometry>
+			<material name="seat_frame" />
+		</visual>
+		<collision name="left_armrest_post_collision">
+			<origin xyz="0.005 0.265 0.625" rpy="0 0 0" />
+			<geometry>
+				<box size="0.035 0.035 0.20" />
+			</geometry>
+		</collision>
+		<visual name="right_armrest_post_visual">
+			<origin xyz="0.005 -0.265 0.625" rpy="0 0 0" />
+			<geometry>
+				<box size="0.035 0.035 0.20" />
+			</geometry>
+			<material name="seat_frame" />
+		</visual>
+		<collision name="right_armrest_post_collision">
+			<origin xyz="0.005 -0.265 0.625" rpy="0 0 0" />
+			<geometry>
+				<box size="0.035 0.035 0.20" />
+			</geometry>
+		</collision>
+		<visual name="left_footrest_support_visual">
+			<origin xyz="0.345 0.135 0.345" rpy="0 -0.52 0" />
+			<geometry>
+				<box size="0.035 0.035 0.32" />
+			</geometry>
+			<material name="seat_frame" />
+		</visual>
+		<collision name="left_footrest_support_collision">
+			<origin xyz="0.345 0.135 0.345" rpy="0 -0.52 0" />
+			<geometry>
+				<box size="0.035 0.035 0.32" />
+			</geometry>
+		</collision>
+		<visual name="right_footrest_support_visual">
+			<origin xyz="0.345 -0.135 0.345" rpy="0 -0.52 0" />
+			<geometry>
+				<box size="0.035 0.035 0.32" />
+			</geometry>
+			<material name="seat_frame" />
+		</visual>
+		<collision name="right_footrest_support_collision">
+			<origin xyz="0.345 -0.135 0.345" rpy="0 -0.52 0" />
+			<geometry>
+				<box size="0.035 0.035 0.32" />
+			</geometry>
+		</collision>
+		<visual name="left_footplate_visual">
+			<origin xyz="0.55 0.135 0.165" rpy="0 0 0" />
+			<geometry>
+				<box size="0.20 0.17 0.025" />
+			</geometry>
+			<material name="footplate_black">
+				<color rgba="0.13 0.14 0.16 1" />
+			</material>
+		</visual>
+		<collision name="left_footplate_collision">
+			<origin xyz="0.55 0.135 0.165" rpy="0 0 0" />
+			<geometry>
+				<box size="0.20 0.17 0.025" />
+			</geometry>
+		</collision>
+		<visual name="right_footplate_visual">
+			<origin xyz="0.55 -0.135 0.165" rpy="0 0 0" />
+			<geometry>
+				<box size="0.20 0.17 0.025" />
+			</geometry>
+			<material name="footplate_black" />
+		</visual>
+		<collision name="right_footplate_collision">
+			<origin xyz="0.55 -0.135 0.165" rpy="0 0 0" />
+			<geometry>
+				<box size="0.20 0.17 0.025" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="upper_structure_joint" type="fixed">
+		<parent link="base_link" />
+		<child link="upper_structure" />
+		<origin xyz="0 0 0" rpy="0 0 0" />
+	</joint>
+	<gazebo reference="upper_structure_joint">
+		<preserveFixedJoint>true</preserveFixedJoint>
+	</gazebo>
+	<link name="left_wheel">
+		<inertial>
+			<mass value="3.0" />
+			<inertia ixx="0.0229" ixy="0" ixz="0" iyy="0.0434" iyz="0" izz="0.0229" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.17" length="0.07" />
+			</geometry>
+			<material name="wheel_black">
+				<color rgba="0.1 0.1 0.1 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.17" length="0.07" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="left_wheel_joint" type="continuous">
+		<parent link="base_link" />
+		<child link="left_wheel" />
+		<origin xyz="0 0.27 0.17" rpy="0 0 0" />
+		<axis xyz="0 1 0" />
+	</joint>
+	<link name="right_wheel">
+		<inertial>
+			<mass value="3.0" />
+			<inertia ixx="0.0229" ixy="0" ixz="0" iyy="0.0434" iyz="0" izz="0.0229" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.17" length="0.07" />
+			</geometry>
+			<material name="wheel_black">
+				<color rgba="0.1 0.1 0.1 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.17" length="0.07" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="right_wheel_joint" type="continuous">
+		<parent link="base_link" />
+		<child link="right_wheel" />
+		<origin xyz="0 -0.27 0.17" rpy="0 0 0" />
+		<axis xyz="0 1 0" />
+	</joint>
+	<!--
+
+ measured wheel centres, with assumed fork trailing directions 
+-->
+	<link name="front_left_castor_fork">
+		<inertial>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<mass value="0.5" />
+			<inertia ixx="0.000684" ixy="0" ixz="0" iyy="0.000726" iyz="0" izz="0.000210" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<geometry>
+				<box size="0.055 0.045 0.05" />
+			</geometry>
+			<material name="fork_grey">
+				<color rgba="0.5 0.5 0.5 1" />
+			</material>
+		</visual>
+	</link>
+	<joint name="front_left_castor_swivel_joint" type="continuous">
+		<parent link="base_link" />
+		<child link="front_left_castor_fork" />
+		<origin xyz=".425 0.250 0.165" rpy="0 0 0" />
+		<axis xyz="0 0 1" />
+		<dynamics damping="0.15" friction="0.02" />
+	</joint>
+	<link name="front_left_castor_wheel">
+		<inertial>
+			<mass value="0.8" />
+			<inertia ixx="0.001292" ixy="0" ixz="0" iyy="0.002250" iyz="0" izz="0.001292" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+			<material name="castor_black">
+				<color rgba="0.15 0.15 0.15 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="front_left_castor_wheel_joint" type="continuous">
+		<parent link="front_left_castor_fork" />
+		<child link="front_left_castor_wheel" />
+		<origin xyz="-.05 0 -0.09" rpy="0 0 0" />
+		<axis xyz="0 1 0" />
+		<dynamics damping="0.01" friction="0.005" />
+	</joint>
+	<gazebo reference="front_left_castor_wheel">
+		<mu1>0.6</mu1>
+		<mu2>0.6</mu2>
+	</gazebo>
+	<link name="front_right_castor_fork">
+		<inertial>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<mass value="0.5" />
+			<inertia ixx="0.000684" ixy="0" ixz="0" iyy="0.000726" iyz="0" izz="0.000210" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<geometry>
+				<box size="0.055 0.045 0.05" />
+			</geometry>
+			<material name="fork_grey">
+				<color rgba="0.5 0.5 0.5 1" />
+			</material>
+		</visual>
+	</link>
+	<joint name="front_right_castor_swivel_joint" type="continuous">
+		<parent link="base_link" />
+		<child link="front_right_castor_fork" />
+		<origin xyz=".425 -0.250 0.165" rpy="0 0 0" />
+		<axis xyz="0 0 1" />
+		<dynamics damping="0.15" friction="0.02" />
+	</joint>
+	<link name="front_right_castor_wheel">
+		<inertial>
+			<mass value="0.8" />
+			<inertia ixx="0.001292" ixy="0" ixz="0" iyy="0.002250" iyz="0" izz="0.001292" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+			<material name="castor_black">
+				<color rgba="0.15 0.15 0.15 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="front_right_castor_wheel_joint" type="continuous">
+		<parent link="front_right_castor_fork" />
+		<child link="front_right_castor_wheel" />
+		<origin xyz="-.05 0 -0.09" rpy="0 0 0" />
+		<axis xyz="0 1 0" />
+		<dynamics damping="0.01" friction="0.005" />
+	</joint>
+	<gazebo reference="front_right_castor_wheel">
+		<mu1>0.6</mu1>
+		<mu2>0.6</mu2>
+	</gazebo>
+	<link name="rear_left_castor_fork">
+		<inertial>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<mass value="0.5" />
+			<inertia ixx="0.000684" ixy="0" ixz="0" iyy="0.000726" iyz="0" izz="0.000210" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<geometry>
+				<box size="0.055 0.045 0.05" />
+			</geometry>
+			<material name="fork_grey">
+				<color rgba="0.5 0.5 0.5 1" />
+			</material>
+		</visual>
+	</link>
+	<joint name="rear_left_castor_swivel_joint" type="continuous">
+		<parent link="base_link" />
+		<child link="rear_left_castor_fork" />
+		<origin xyz="-0.365 0.155 0.165" rpy="0 0 0" />
+		<axis xyz="0 0 1" />
+		<dynamics damping="0.15" friction="0.02" />
+	</joint>
+	<link name="rear_left_castor_wheel">
+		<inertial>
+			<mass value="0.8" />
+			<inertia ixx="0.001292" ixy="0" ixz="0" iyy="0.002250" iyz="0" izz="0.001292" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+			<material name="castor_black">
+				<color rgba="0.15 0.15 0.15 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="rear_left_castor_wheel_joint" type="continuous">
+		<parent link="rear_left_castor_fork" />
+		<child link="rear_left_castor_wheel" />
+		<origin xyz="-.035 0 -0.09" rpy="0 0 0" />
+		<axis xyz="0 1 0" />
+		<dynamics damping="0.01" friction="0.005" />
+	</joint>
+	<gazebo reference="rear_left_castor_wheel">
+		<mu1>0.6</mu1>
+		<mu2>0.6</mu2>
+	</gazebo>
+	<link name="rear_right_castor_fork">
+		<inertial>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<mass value="0.5" />
+			<inertia ixx="0.000684" ixy="0" ixz="0" iyy="0.000726" iyz="0" izz="0.000210" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 -0.025" rpy="0 0 0" />
+			<geometry>
+				<box size="0.055 0.045 0.05" />
+			</geometry>
+			<material name="fork_grey">
+				<color rgba="0.5 0.5 0.5 1" />
+			</material>
+		</visual>
+	</link>
+	<joint name="rear_right_castor_swivel_joint" type="continuous">
+		<parent link="base_link" />
+		<child link="rear_right_castor_fork" />
+		<origin xyz="-0.365 -0.155 0.165" rpy="0 0 0" />
+		<axis xyz="0 0 1" />
+		<dynamics damping="0.15" friction="0.02" />
+	</joint>
+	<link name="rear_right_castor_wheel">
+		<inertial>
+			<mass value="0.8" />
+			<inertia ixx="0.001292" ixy="0" ixz="0" iyy="0.002250" iyz="0" izz="0.001292" />
+		</inertial>
+		<visual>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+			<material name="castor_black">
+				<color rgba="0.15 0.15 0.15 1" />
+			</material>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="1.5707963 0 0" />
+			<geometry>
+				<cylinder radius="0.075" length="0.05" />
+			</geometry>
+		</collision>
+	</link>
+	<joint name="rear_right_castor_wheel_joint" type="continuous">
+		<parent link="rear_right_castor_fork" />
+		<child link="rear_right_castor_wheel" />
+		<origin xyz="-.035 0 -0.09" rpy="0 0 0" />
+		<axis xyz="0 1 0" />
+		<dynamics damping="0.01" friction="0.005" />
+	</joint>
+	<gazebo reference="rear_right_castor_wheel">
+		<mu1>0.6</mu1>
+		<mu2>0.6</mu2>
+	</gazebo>
+	<!-- Front LiDAR -->
+	<link name="lidar_link">
+		<visual>
+			<geometry>
+				<cylinder radius="0.04" length="0.05" />
+			</geometry>
+			<material name="lidar_black">
+				<color rgba="0.1 0.1 0.1 1.0" />
+			</material>
+		</visual>
+	</link>
+	<joint name="lidar_joint" type="fixed">
+		<parent link="base_link" />
+		<child link="lidar_link" />
+		<origin xyz="0.375 0 0.085" rpy="0 0 0" />
+	</joint>
+	<gazebo reference="lidar_link">
+		<sensor name="front_lidar" type="gpu_lidar">
+			<always_on>true</always_on>
+			<update_rate>10</update_rate>
+			<visualize>true</visualize>
+			<topic>scan</topic>
+			<gz_frame_id>lidar_link</gz_frame_id>
+			<lidar>
+				<scan>
+					<horizontal>
+						<samples>640</samples>
+						<resolution>1</resolution>
+						<min_angle>-1.396263</min_angle>
+						<max_angle>1.396263</max_angle>
+					</horizontal>
+					<vertical>
+						<samples>3</samples>
+						<min_angle>-0.001</min_angle>
+						<max_angle>0.001</max_angle>
+					</vertical>
+				</scan>
+				<range>
+					<min>0.08</min>
+					<max>10.0</max>
+					<resolution>0.01</resolution>
+				</range>
+			</lidar>
+		</sensor>
+	</gazebo>
+	<!-- Rear LiDAR -->
+	<link name="rear_lidar_link">
+		<inertial>
+			<origin xyz="0 0 0" rpy="0 0 0" />
+			<mass value="0.1" />
+			<inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+		</inertial>
+		<visual>
+			<geometry>
+				<cylinder radius="0.04" length="0.05" />
+			</geometry>
+			<material name="lidar_black">
+				<color rgba="0.1 0.1 0.1 1.0" />
+			</material>
+		</visual>
+	</link>
+	<joint name="rear_lidar_joint" type="fixed">
+		<parent link="base_link" />
+		<child link="rear_lidar_link" />
+		<origin xyz="-0.400 0 0.320" rpy="0 0 3.14159265" />
+	</joint>
+	<gazebo reference="rear_lidar_joint">
+		<preserveFixedJoint>true</preserveFixedJoint>
+	</gazebo>
+	<gazebo reference="rear_lidar_link">
+		<sensor name="rear_lidar" type="gpu_lidar">
+			<always_on>true</always_on>
+			<update_rate>10</update_rate>
+			<visualize>true</visualize>
+			<topic>scan_rear</topic>
+			<gz_frame_id>rear_lidar_link</gz_frame_id>
+			<lidar>
+				<scan>
+					<horizontal>
+						<samples>640</samples>
+						<resolution>1</resolution>
+						<min_angle>-1.396263</min_angle>
+						<max_angle>1.396263</max_angle>
+					</horizontal>
+					<vertical>
+						<samples>3</samples>
+						<min_angle>-0.001</min_angle>
+						<max_angle>0.001</max_angle>
+					</vertical>
+				</scan>
+				<range>
+					<min>0.08</min>
+					<max>10.0</max>
+					<resolution>0.01</resolution>
+				</range>
+			</lidar>
+		</sensor>
+	</gazebo>
+	<ros2_control name="GazeboSimSystem" type="system">
+		<hardware>
+			<plugin>gz_ros2_control/GazeboSimSystem</plugin>
+		</hardware>
+		<!-- Powered drive wheels -->
+		<joint name="left_wheel_joint">
+			<command_interface name="velocity" />
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="right_wheel_joint">
+			<command_interface name="velocity" />
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<!-- Passive front castors -->
+		<joint name="front_left_castor_swivel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="front_left_castor_wheel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="front_right_castor_swivel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="front_right_castor_wheel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<!-- Passive rear castors -->
+		<joint name="rear_left_castor_swivel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="rear_left_castor_wheel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="rear_right_castor_swivel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+		<joint name="rear_right_castor_wheel_joint">
+			<state_interface name="position" />
+			<state_interface name="velocity" />
+		</joint>
+	</ros2_control>
+	<gazebo>
+		<plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+			<parameters>
+				/home/jah/ros2_ws/src/wheelchair_description/config/controllers.yaml
+</parameters>
+		</plugin>
+	</gazebo>
+</robot>

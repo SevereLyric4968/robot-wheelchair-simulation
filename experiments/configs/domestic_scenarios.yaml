@@ -1,0 +1,36 @@
+map_id: domestic_benchmark_v1
+map_file: maps/domestic_benchmark.yaml
+
+scenarios:
+  S1_open_room:
+    description: Open-space navigation
+    start:
+      x: 0.15
+      y: 0.00
+      yaw: -10.0
+    goal:
+      x: 2.65
+      y: -0.45
+      yaw: -10.0
+
+  S2_doorway:
+    description: Doorway traversal
+    start:
+      x: 0.62
+      y: -1.57
+      yaw: 163.0
+    goal:
+      x: -2.50
+      y: -0.60
+      yaw: 163.0
+
+  S3_multiroom:
+    description: Multi-room navigation
+    start:
+      x: 4.20
+      y: -1.50
+      yaw: 90.0
+    goal:
+      x: -1.68
+      y: 2.20
+      yaw: 133.0

@@ -1,0 +1,25 @@
+scan_topics:
+  - /scan_filtered
+  - /scan_rear
+
+scan_policies: [0, 0]
+
+merged_frame_id: base_link
+output_topic: /scan_merged
+
+sync_slop: 0.1
+queue_size: 20
+tolerance: 0.1
+
+angle_min: -3.14159265
+angle_max: 3.14159265
+angle_increment: 0.00872665
+
+range_min: 0.08
+range_max: 10.0
+
+scan_time: 0.1
+use_inf: true
+
+moving_frames: false
+debug: true
