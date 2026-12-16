@@ -172,9 +172,9 @@ def main():
     parser.add_argument('--yaw', type=float, default=0.0, help='Final heading in degrees')
     parser.add_argument('--trial-id', dest='trialId', default='trial_001')
     parser.add_argument('--timeout', type=float, default=120.0, help='Wall-clock seconds')
-    parser.add_argument('--output', default=os.path.expanduser('~/ros2_ws/results/navigation_trials.csv'))parser.add_argument(
-    '--output',
-    default=str(Path(__file__).resolve().parent.parent / 'results' / 'navigation_trials.csv')
+    parser.add_argument(
+        '--output',
+        default=str(Path(__file__).resolve().parent.parent / 'results' / 'navigation_trials.csv')
     )
     args = parser.parse_args()
     rclpy.init()
